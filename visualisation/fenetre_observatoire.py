@@ -61,7 +61,7 @@ class FenetreLinAlgebraX:
         self.boutons_vues = []
         self.modification_curseur = False
 
-        racine.title("LinAlgebraX : observatoire")
+        racine.title("LinAlgebraX")
         self._placer_a_droite()
         racine.minsize(640, 500)
         racine.configure(bg=FOND)
