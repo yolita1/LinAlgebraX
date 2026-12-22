@@ -10,10 +10,10 @@
 
 LinAlgebraX is an interactive linear algebra program written in Python. It allows users to define their own vectors, matrices, vector families, linear systems, and polynomials directly in the terminal to perform computations on them, and observe the corresponding transformations in a separate animated window.
 
-Unlike a fixed collection of demonstrations, LinAlgebraX works with objects entered by the user. A matrix can be defined once, stored under a name, and then reused in commands such as `inverse A`, `noyau A`, or `spectre A`. The program therefore acts both as a command-line calculator and as a visual exploration tool.
+Unlike a fixed collection of demonstrations, LinAlgebraX works with objects entered by the user. A matrix can be defined once, stored under a name, and then reused in commands such as `inverse A`, `noyau A`, or `spectre A`. The program acts both as a command-line calculator and as a visual exploration tool.
 
-The main goal is the direct manipulation of mathematical objects, exact computation, and visual representations generated from real commands, a laboratory for linear Algebra.
-
+The main goal is the direct manipulation of mathematical objects, exact computation, and visual representations generated from real commands, so a laboratory for linear Algebra.
+(for the sake of transparency, the visualization is the only part of this project developed with AI assistance and all the underlying code is fully understood.)
 ## Main Features
 
 The program allows the user to define :
