@@ -740,3 +740,10 @@ def cramer(matrice: Matrice, second_membre: Vecteur) -> Vecteur:
         solutions.append(Matrice.par_colonnes(remplacees).determinant() / determinant)
 
     return Vecteur(solutions)
+
+
+def base_duale(base: Sequence[Vecteur]) -> Matrice:
+    """Renvoie les formes duales en lignes, dans la base canonique."""
+    passage = Matrice.par_colonnes(base)
+    inverse, _ = passage.inverse()
+    return inverse
