@@ -6,6 +6,7 @@ import time
 from algebre import (
     Matrice,
     Vecteur,
+    base_duale,
     base_intersection,
     base_somme,
     complement_de_base,
@@ -501,3 +502,22 @@ def test_camera_orbitale_passe_derriere_le_plan():
     assert devant[1] > 0
     assert derriere[1] < 0
     assert abs(sum(x * x for x in fenetre.orientation_plan) - 1) < 1e-9
+
+
+def test_base_duale_exacte():
+    base = (Vecteur((1, 1)), Vecteur((1, -1)))
+    duale = base_duale(base)
+    assert duale == Matrice([
+        [Fraction(1, 2), Fraction(1, 2)],
+        [Fraction(1, 2), Fraction(-1, 2)],
+    ])
+    assert duale @ Matrice.par_colonnes(base) == Matrice.identite(2)
+
+
+def test_base_duale_familles_invalides():
+    for famille in (
+        (Vecteur((1, 1)), Vecteur((2, 2))),
+        (Vecteur((1, 1)),),
+        (),
+    ):
+        doit_lever(ValueError, base_duale, famille)
