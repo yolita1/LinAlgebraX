@@ -747,3 +747,9 @@ def base_duale(base: Sequence[Vecteur]) -> Matrice:
     passage = Matrice.par_colonnes(base)
     inverse, _ = passage.inverse()
     return inverse
+
+
+def base_preduale(formes: Matrice) -> tuple[Vecteur, ...]:
+    """Renvoie la base préduale des formes données en lignes."""
+    inverse, _ = formes.inverse()
+    return inverse.colonnes()
