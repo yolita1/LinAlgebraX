@@ -8,6 +8,7 @@ from algebre import (
     Vecteur,
     base_duale,
     base_intersection,
+    base_preduale,
     base_somme,
     complement_de_base,
     orthogonaliser,
@@ -521,3 +522,16 @@ def test_base_duale_familles_invalides():
         (),
     ):
         doit_lever(ValueError, base_duale, famille)
+
+
+def test_base_preduale_exacte():
+    formes = Matrice([[1, 2], [0, 3]])
+    base = base_preduale(formes)
+    assert base == (Vecteur((1, 0)), Vecteur((Fraction(-2, 3), Fraction(1, 3))))
+    assert formes @ Matrice.par_colonnes(base) == Matrice.identite(2)
+    assert base_duale(base) == formes
+
+
+def test_base_preduale_matrices_invalides():
+    for formes in (Matrice([[1, 2], [2, 4]]), Matrice([[1, 2]])):
+        doit_lever(ValueError, base_preduale, formes)
