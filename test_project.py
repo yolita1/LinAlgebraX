@@ -6,6 +6,7 @@ import time
 from algebre import (
     Matrice,
     Vecteur,
+    annihilateur,
     base_duale,
     base_intersection,
     base_preduale,
@@ -535,3 +536,25 @@ def test_base_preduale_exacte():
 def test_base_preduale_matrices_invalides():
     for formes in (Matrice([[1, 2], [2, 4]]), Matrice([[1, 2]])):
         doit_lever(ValueError, base_preduale, formes)
+
+
+def test_annihilateur_famille_liee():
+    famille = (Vecteur((1, 2, 3)), Vecteur((2, 4, 6)))
+    base = annihilateur(famille, 3)
+    assert len(base) == 2
+    assert Matrice.par_colonnes(base).rang() == 2
+    assert all(forme.produit_scalaire(v) == 0
+               for forme in base for v in famille)
+
+
+def test_annihilateur_sous_espace_nul():
+    assert annihilateur((), 3) == Matrice.identite(3).colonnes()
+
+
+def test_annihilateur_espace_entier():
+    assert annihilateur(Matrice.identite(3).colonnes(), 3) == ()
+
+
+def test_annihilateur_dimensions_invalides():
+    doit_lever(ValueError, annihilateur, (Vecteur((1, 2, 3)),), 2)
+    doit_lever(ValueError, annihilateur, (), 0)

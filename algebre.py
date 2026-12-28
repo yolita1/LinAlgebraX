@@ -753,3 +753,20 @@ def base_preduale(formes: Matrice) -> tuple[Vecteur, ...]:
     """Renvoie la base préduale des formes données en lignes."""
     inverse, _ = formes.inverse()
     return inverse.colonnes()
+
+
+def annihilateur(
+    famille: Sequence[Vecteur], dimension: int
+) -> tuple[Vecteur, ...]:
+
+    if dimension <= 0 or any(
+        len(v) != dimension for v in famille
+    ):
+        raise ValueError("Dimension ambiante invalide.")
+
+    if not famille:
+        return Matrice.identite(dimension).colonnes()
+
+    return Matrice.par_colonnes(
+        famille
+    ).transposee().base_noyau()
