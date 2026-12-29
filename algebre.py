@@ -770,3 +770,8 @@ def annihilateur(
     return Matrice.par_colonnes(
         famille
     ).transposee().base_noyau()
+
+
+def image_duale(matrice: Matrice, forme: Vecteur) -> Vecteur:
+    """Calcule les coefficients de la forme composée avec l'application."""
+    return matrice.transposee().appliquer(forme)

@@ -12,6 +12,7 @@ from algebre import (
     base_preduale,
     base_somme,
     complement_de_base,
+    image_duale,
     orthogonaliser,
     projection_orthogonale,
     relation_dependance,
@@ -558,3 +559,31 @@ def test_annihilateur_espace_entier():
 def test_annihilateur_dimensions_invalides():
     doit_lever(ValueError, annihilateur, (Vecteur((1, 2, 3)),), 2)
     doit_lever(ValueError, annihilateur, (), 0)
+
+
+def test_image_duale_rectangulaire():
+    matrice = Matrice([[1, 2, 0], [0, 1, 3]])
+    forme = Vecteur([Fraction(1, 2), -1])
+    vecteur = Vecteur([2, 4, 1])
+    resultat = image_duale(matrice, forme)
+    assert resultat == Vecteur([Fraction(1, 2), 0, -3])
+    assert resultat.produit_scalaire(vecteur) == forme.produit_scalaire(
+        matrice.appliquer(vecteur)
+    )
+
+
+def test_image_duale_forme_nulle():
+    matrice = Matrice([[1, 2, 0], [0, 1, 3]])
+    assert image_duale(matrice, Vecteur([0, 0])) == Vecteur([0, 0, 0])
+
+
+def test_image_duale_dimension_invalide():
+    matrice = Matrice([[1, 2, 0], [0, 1, 3]])
+    doit_lever(ValueError, image_duale, matrice, Vecteur([1, 2, 3]))
+
+
+def test_image_duale_composition():
+    a = Matrice([[1, 2, 0], [0, 1, 3]])
+    b = Matrice([[1, 2], [0, 1], [2, 0]])
+    forme = Vecteur([Fraction(1, 2), -1])
+    assert image_duale(a @ b, forme) == image_duale(b, image_duale(a, forme))
