@@ -775,3 +775,14 @@ def annihilateur(
 def image_duale(matrice: Matrice, forme: Vecteur) -> Vecteur:
     """Calcule les coefficients de la forme composée avec l'application."""
     return matrice.transposee().appliquer(forme)
+
+
+def forme_bilineaire(
+    matrice: Matrice, u: Vecteur, v: Vecteur
+) -> Fraction:
+    """Évalue une forme bilinéaire sur E × E."""
+
+    if matrice.hauteur != matrice.largeur:
+        raise ValueError("La matrice doit être carrée.")
+
+    return u.produit_scalaire(matrice.appliquer(v))

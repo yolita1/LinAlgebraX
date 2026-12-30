@@ -12,6 +12,7 @@ from algebre import (
     base_preduale,
     base_somme,
     complement_de_base,
+    forme_bilineaire,
     image_duale,
     orthogonaliser,
     projection_orthogonale,
@@ -587,3 +588,33 @@ def test_image_duale_composition():
     b = Matrice([[1, 2], [0, 1], [2, 0]])
     forme = Vecteur([Fraction(1, 2), -1])
     assert image_duale(a @ b, forme) == image_duale(b, image_duale(a, forme))
+
+
+def test_forme_bilineaire_exacte():
+    matrice = Matrice([[1, 2], [-1, 3]])
+    u, v = Vecteur([1, 2]), Vecteur([3, 4])
+    w = Vecteur([Fraction(1, 2), 1])
+    assert forme_bilineaire(matrice, u, v) == 29
+    assert forme_bilineaire(matrice, v, u) == 35
+    assert forme_bilineaire(matrice, u, w) == Fraction(15, 2)
+
+
+def test_forme_bilineaire_linearite():
+    matrice = Matrice([[1, 2], [-1, 3]])
+    u, v = Vecteur([1, 2]), Vecteur([3, 4])
+    w = Vecteur([Fraction(1, 2), 1])
+    assert forme_bilineaire(matrice, u + v, w) == (
+        forme_bilineaire(matrice, u, w) + forme_bilineaire(matrice, v, w)
+    )
+    assert forme_bilineaire(matrice, u, v + w) == (
+        forme_bilineaire(matrice, u, v) + forme_bilineaire(matrice, u, w)
+    )
+    assert forme_bilineaire(matrice, Vecteur([0, 0]), v) == 0
+
+
+def test_forme_bilineaire_dimensions_invalides():
+    matrice = Matrice([[1, 2], [-1, 3]])
+    u, v = Vecteur([1, 2]), Vecteur([3, 4])
+    doit_lever(ValueError, forme_bilineaire, Matrice([[1, 2, 3], [0, 1, 2]]), u, v)
+    doit_lever(ValueError, forme_bilineaire, matrice, Vecteur([1]), v)
+    doit_lever(ValueError, forme_bilineaire, matrice, u, Vecteur([1]))
