@@ -14,6 +14,7 @@ from algebre import (
     complement_de_base,
     congruence,
     forme_bilineaire,
+    radical,
     image_duale,
     orthogonaliser,
     projection_orthogonale,
@@ -641,3 +642,23 @@ def test_congruence_dimensions_et_passage_invalides():
     doit_lever(ValueError, congruence, a, Matrice([[1, 2], [2, 4]]))
     doit_lever(ValueError, congruence, a, Matrice.identite(3))
     doit_lever(ValueError, congruence, Matrice([[1, 2]]), Matrice([[1, 2]]))
+
+
+def test_radical_non_symetrique():
+    a = Matrice([[1, 1], [0, 0]])
+    assert radical(a) == (Vecteur([-1, 1]),)
+    assert radical(a, gauche=True) == (Vecteur([0, 1]),)
+    assert all(a.appliquer(v).est_nul() for v in radical(a))
+    assert all(a.transposee().appliquer(v).est_nul()
+               for v in radical(a, gauche=True))
+
+
+def test_radical_matrices_triviales():
+    assert radical(Matrice.identite(2)) == ()
+    assert radical(Matrice([[0, 0], [0, 0]])) == (
+        Vecteur([1, 0]), Vecteur([0, 1])
+    )
+
+
+def test_radical_matrice_non_carree():
+    doit_lever(ValueError, radical, Matrice([[1, 2]]))

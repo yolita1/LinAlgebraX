@@ -798,3 +798,12 @@ def congruence(matrice: Matrice, passage: Matrice) -> Matrice:
         raise ValueError("Le passage doit être inversible.")
 
     return passage.transposee() @ matrice @ passage
+
+
+def radical(matrice: Matrice, *, gauche: bool = False) -> tuple[Vecteur, ...]:
+    """Renvoie une base du radical droit ou gauche de la forme."""
+    if matrice.hauteur != matrice.largeur:
+        raise ValueError("La matrice doit être carrée.")
+    if gauche:
+        return matrice.transposee().base_noyau()
+    return matrice.base_noyau()
