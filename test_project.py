@@ -12,6 +12,7 @@ from algebre import (
     base_preduale,
     base_somme,
     complement_de_base,
+    congruence,
     forme_bilineaire,
     image_duale,
     orthogonaliser,
@@ -618,3 +619,25 @@ def test_forme_bilineaire_dimensions_invalides():
     doit_lever(ValueError, forme_bilineaire, Matrice([[1, 2, 3], [0, 1, 2]]), u, v)
     doit_lever(ValueError, forme_bilineaire, matrice, Vecteur([1]), v)
     doit_lever(ValueError, forme_bilineaire, matrice, u, Vecteur([1]))
+
+
+def test_congruence_exacte():
+    a = Matrice([[1, 2], [-1, 3]])
+    p = Matrice([[1, 1], [0, 2]])
+    b = congruence(a, p)
+    assert b == Matrice([[1, 5], [-1, 15]])
+    u, v = Vecteur([Fraction(1, 2), 1]), Vecteur([2, 3])
+    assert forme_bilineaire(b, u, v) == forme_bilineaire(
+        a, p.appliquer(u), p.appliquer(v)
+    )
+    assert congruence(a, Matrice.identite(2)) == a
+    assert congruence(Matrice([[0, 0], [0, 0]]), p) == Matrice([[0, 0], [0, 0]])
+    r = Matrice([[Fraction(1, 2), 0], [0, 1]])
+    assert congruence(a, r) == Matrice([[Fraction(1, 4), 1], [Fraction(-1, 2), 3]])
+
+
+def test_congruence_dimensions_et_passage_invalides():
+    a = Matrice([[1, 2], [-1, 3]])
+    doit_lever(ValueError, congruence, a, Matrice([[1, 2], [2, 4]]))
+    doit_lever(ValueError, congruence, a, Matrice.identite(3))
+    doit_lever(ValueError, congruence, Matrice([[1, 2]]), Matrice([[1, 2]]))

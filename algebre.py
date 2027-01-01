@@ -786,3 +786,15 @@ def forme_bilineaire(
         raise ValueError("La matrice doit être carrée.")
 
     return u.produit_scalaire(matrice.appliquer(v))
+
+
+def congruence(matrice: Matrice, passage: Matrice) -> Matrice:
+    """Matrice de la forme dans la nouvelle base."""
+    if (matrice.hauteur != matrice.largeur
+            or passage.taille != matrice.taille):
+        raise ValueError("Dimensions incompatibles.")
+
+    if passage.determinant() == 0:
+        raise ValueError("Le passage doit être inversible.")
+
+    return passage.transposee() @ matrice @ passage
