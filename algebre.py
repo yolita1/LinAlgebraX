@@ -807,3 +807,12 @@ def radical(matrice: Matrice, *, gauche: bool = False) -> tuple[Vecteur, ...]:
     if gauche:
         return matrice.transposee().base_noyau()
     return matrice.base_noyau()
+
+
+def adjoint_relatif(application: Matrice, forme: Matrice) -> Matrice:
+    if (forme.hauteur != forme.largeur
+            or application.taille != forme.taille):
+        raise ValueError("Dimensions incompatibles.")
+
+    inverse, _ = forme.inverse()
+    return inverse @ application.transposee() @ forme

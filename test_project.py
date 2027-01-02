@@ -6,6 +6,7 @@ import time
 from algebre import (
     Matrice,
     Vecteur,
+    adjoint_relatif,
     annihilateur,
     base_duale,
     base_intersection,
@@ -662,3 +663,21 @@ def test_radical_matrices_triviales():
 
 def test_radical_matrice_non_carree():
     doit_lever(ValueError, radical, Matrice([[1, 2]]))
+
+
+def test_adjoint_relatif_exact():
+    a = Matrice([[0, 1], [1, 0]])
+    g = Matrice([[2, 0], [0, 3]])
+    b = adjoint_relatif(a, g)
+    assert b == Matrice([[0, Fraction(3, 2)], [Fraction(2, 3), 0]])
+    assert a.transposee() @ g == g @ b
+    assert adjoint_relatif(a, Matrice.identite(2)) == a.transposee()
+    h = Matrice([[1, 2], [0, 1]])
+    assert a.transposee() @ h == h @ adjoint_relatif(a, h)
+
+
+def test_adjoint_relatif_dimensions_et_forme_singuliere():
+    a = Matrice([[0, 1], [1, 0]])
+    doit_lever(ValueError, adjoint_relatif, a, Matrice([[1, 0], [0, 0]]))
+    doit_lever(ValueError, adjoint_relatif, a, Matrice.identite(3))
+    doit_lever(ValueError, adjoint_relatif, a, Matrice([[1, 0, 0], [0, 1, 0]]))
